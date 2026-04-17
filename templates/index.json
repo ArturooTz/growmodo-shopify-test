@@ -1,0 +1,59 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_slideshow_Qrm6Dh": {
+      "type": "hero-slideshow",
+      "blocks": {
+        "slide_U9NfUe": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/slide-1.jpg",
+            "heading": "FIND CLOTHES THAT MATCHES YOUR STYLE",
+            "paragraph": "Browse through our diverse range of meticulously crafted garments, designed to bring out your individuality and cater to your sense of style.",
+            "link": "shopify://collections",
+            "link_text": "Shop Now",
+            "title_text_block_1": "200+",
+            "subtitle_text_block_1": "International Brands",
+            "title_text_block_2": "2,000+",
+            "subtitle_text_block_2": "High-Quality Products",
+            "title_text_block_3": "30,000+",
+            "subtitle_text_block_3": "Happy Customers"
+          }
+        },
+        "slide_yJr9xj": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/slide-2.jpg",
+            "heading": "This is a test store",
+            "paragraph": "Lorem ipsum sitr dolor amete lorem ipsum sit dolor amet",
+            "link": "shopify://pages/contact",
+            "link_text": "Contact",
+            "title_text_block_1": "",
+            "subtitle_text_block_1": "",
+            "title_text_block_2": "",
+            "subtitle_text_block_2": "",
+            "title_text_block_3": "",
+            "subtitle_text_block_3": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_U9NfUe",
+        "slide_yJr9xj"
+      ],
+      "name": "Hero Slideshow",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero_slideshow_Qrm6Dh"
+  ]
+}

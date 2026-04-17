@@ -1,0 +1,89 @@
+<div class="announcement-bar">
+  <p>{{ section.settings.announcement_text }}</p>
+  <button class="close-btn" onclick="this.parentElement.style.display='none';">{% render 'icons', icon: 'close' %}</button>
+</div>
+
+<style>
+.announcement-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-color: #000000;
+  color: #333;
+  text-align: center;
+  padding: 0 20px;
+  height: 38px;
+}
+
+.announcement-bar p {
+  color: #fff;
+  font-size: 14px;
+  font-family: 'Satoshi', sans-serif;
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.announcement-bar a{
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: inherit;
+  font-weight: 500;
+}
+
+.announcement-bar a:hover{
+  text-decoration: none;
+}
+
+.announcement-bar .close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  position: absolute;
+  right: 102px;
+  top: 12px;
+  cursor: pointer;
+}
+
+@media (max-width: 749px){
+  .announcement-bar{
+    padding: 0 10px;
+    height: 34px;
+  }
+
+  .announcement-bar p {
+    font-size: 12px;
+  }
+
+  .announcement-bar .close-btn{
+    display: none;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "tag": "section",
+  "class":"announcement-bar-section",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "announcement_text",
+      "label": "Announcement Text",
+      "default": "Sign up and get 20% off to your first order. <a href='#'>Sign Up Now</a>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Bar",
+    }
+  ]
+}
+{% endschema %}

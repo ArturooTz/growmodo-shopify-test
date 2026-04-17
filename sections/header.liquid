@@ -1,0 +1,343 @@
+{% liquid
+  assign store_logo = section.settings.logo
+  assign main_menu = section.settings.main_menu
+%}
+
+<link rel="stylesheet" href="{{ 'component-list-menu.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'component-search.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'component-menu-drawer.css' | asset_url }}" media="print" onload="this.media='all'">
+<link
+  rel="stylesheet"
+  href="{{ 'component-cart-notification.css' | asset_url }}"
+  media="print"
+  onload="this.media='all'"
+>
+
+{%- if settings.predictive_search_enabled -%}
+  <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
+{%- endif -%}
+
+<div class="header-wrapper">
+  <header class="header">
+    {%- liquid
+      if main_menu != blank
+        render 'header-drawer'
+      endif
+    -%}
+
+    <a href="/" class="header__logo-link" title="{{ shop.name }}">
+      <img src="{{store_logo | image_url: width: original  }}" class="header__logo" />
+    </a>
+  
+    <nav class="header__inline-menu">
+      {% if main_menu != blank %}  
+        <ul class="list-menu list-menu--inline" role="list">
+          {% for link in linklists[main_menu].links %}
+            {% if link.links.size > 0 %}
+              <li>
+                <header-menu>
+                      <details id="Details-HeaderMenu-{{ forloop.index }}" class="header__menu-item list-menu__item list-menu__item--has-submenu link focus-inset" role="button" aria-expanded="false" aria-controls="HeaderMenu-MenuList-{{ forloop.index }}">
+                        <summary id="HeaderMenu-bags" class="header__menu-item list-menu__item link focus-inset" role="button" aria-expanded="false" aria-controls="HeaderMenu-MenuList-{{forloop.index }}"><span>{{link.title }} {% render 'icons', icon: 'arrow-down' %}</span></summary>
+                        <ul id="HeaderMenu-MenuList-{{forloop.index }}" class="header__submenu list-menu list-menu--disclosure color-background-1 gradient caption-large motion-reduce global-settings-popup" role="list" tabindex="-1">
+                          {% for child_link in link.links %}
+                            <li>
+                              <a id="HeaderMenu-bags-mini-bags" href="{{ child_link.url }}" class="header__menu-item list-menu__item link link--text focus-inset caption-large">
+                                {{ child_link.title }}
+                              </a>
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      </details>
+                </header-menu>
+              </li>
+            {% else %}
+              <li>
+                <a href="{{ link.url }}" class="header__menu-item list-menu__item link focus-inset">{{ link.title }}</a>
+              </li>
+            {% endif %}
+          {% endfor %}
+      </ul>
+      {% endif %}
+    </nav>
+  
+    <div class="search-modal__content{% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_vertical_offset < 0 %} search-modal__content-top{% else %} search-modal__content-bottom{% endif %}" tabindex="-1">
+      {%- if settings.predictive_search_enabled -%}
+        <predictive-search class="search-modal__form" data-loading-text="{{ 'accessibility.loading' | t }}">
+      {%- else -%}
+        <search-form class="search-modal__form">
+      {%- endif -%}
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search search-modal__form">
+        <div class="field">
+          <input
+            class="search__input field__input"
+            id="{{ input_id }}"
+            type="search"
+            name="q"
+            value="{{ search.terms | escape }}"
+            placeholder="{{ 'general.search.search' | t }}"
+            {%- if settings.predictive_search_enabled -%}
+              role="combobox"
+              aria-expanded="false"
+              aria-owns="predictive-search-results"
+              aria-controls="predictive-search-results"
+              aria-haspopup="listbox"
+              aria-autocomplete="list"
+              autocorrect="off"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+            {%- endif -%}
+          >
+          <label class="field__label" for="{{ input_id }}">{{ 'general.search.search' | t }}</label>
+          <input type="hidden" name="options[prefix]" value="last">
+          <button
+            type="reset"
+            class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
+            aria-label="{{ 'general.search.reset' | t }}"
+          >
+            <span class="svg-wrapper">
+              {{- 'icon-reset.svg' | inline_asset_content -}}
+            </span>
+          </button>
+          <button class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
+            <span class="svg-wrapper">
+              {% render 'icons', icon: 'search' %}
+            </span>
+          </button>
+        </div>
+  
+        {%- if settings.predictive_search_enabled -%}
+          <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
+            {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+          </div>
+  
+          <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+        {%- endif -%}
+      </form>
+      {%- if settings.predictive_search_enabled -%}
+        </predictive-search>
+      {%- else -%}
+        </search-form>
+      {%- endif -%}
+    </div>
+  
+    <div class="header-icons">
+      <a href="#" class="header-icons__button header-icons__search-button" aria-label="{{ 'general.search.search' | t }}">
+        {% render 'icons', icon: 'search-mobile' %}
+      </a>
+
+      <a href="{{ routes.cart_url }}" class="header-icons__button header-icons__cart-button" aria-label="{{ 'general.cart.general' | t }}">
+        {% render 'icons', icon: 'shopping-cart' %}
+      </a>
+  
+      <a href="/account" class="header-icons__button header-icons__account-button" aria-label="{{ 'general.account.login' | t }}">
+        {% render 'icons', icon: 'account' %}
+      </a>
+    </div>
+  
+    
+  </header>
+</div>
+
+
+
+<style>
+  .header {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 100px;
+    gap: 40px;
+    height: 96px;
+  }
+
+  .header *{
+    letter-spacing: 0;
+  }
+
+  .header-icons{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: 0;
+    flex-shrink: 0;
+  }
+
+  .header-icons a{
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .header .header__inline-menu{
+    margin: 0!important;
+    flex-shrink: 0;
+  }
+
+  .header .header__logo-link{
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .header .search-modal__content{
+    width: 100%;
+    max-width: 577px;
+    padding: 0;
+    flex-shrink: 1;
+  }
+
+  .header .search-modal__form{
+    max-width: 100%;
+  }
+
+  .header .header__logo-link img{
+    width: 160px;
+    height: auto;
+  }
+
+  .header__inline-menu .list-menu--inline{
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .header__submenu{
+    list-style: none;
+  }
+
+  .header__menu-item{
+    padding: 0;
+    font-family: 'Satoshi', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #000000;
+  }
+
+  .header__menu-item svg{
+    position: relative;
+    top: -2px;
+    right: 3px;
+    margin-left: 5px;
+  }
+
+  .header .search__input{
+    padding: 0;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    border-radius: 50px;
+    background-color: #F0F0F0;
+    margin: 0;
+    height: 48px;
+    padding-left: 53px;
+  }
+  
+  .header .field .search__button.field__button{
+    right: auto;
+    left: 8px;
+  }
+
+  .header .field .search__button.field__button .svg-wrapper{
+    width: 21px;
+    height: 21px;
+  }
+
+  .header .field .field__label{
+    font-family: 'Satoshi', sans-serif;
+    color: #000000;
+    opacity: 0.4;
+    left: 53px;
+  }
+
+  .header .field::after{
+    display: none;
+  }
+
+  .header .header-icons__search-button{
+    display: none;
+  }
+
+  header-drawer{
+    display: none;
+  }
+
+  @media (max-width: 1150px){
+    .header{
+      padding: 0 50px;
+    }
+  }
+
+  @media (max-width: 989px){
+    header-drawer{
+      display: block;
+    }
+  }
+
+  @media (max-width: 749px){
+    .header{
+      gap: 0;
+      height: 64px;
+      padding: 0 16px;
+    }
+
+    .header__icon{
+      width: 20px;
+      height: 20px;
+      margin-left: 2px;
+      margin-top: 8px;
+    }
+
+    .header .header__logo-link img{
+      width: 126px;
+    }
+
+    .header .search-modal__content{
+      display: none;
+    }
+
+    .header .header-icons__search-button{
+      display: inline-flex;
+    }
+
+    .header .header-icons{
+      margin-left: auto;
+    }
+
+    .header .header__logo-link{
+      margin-right: auto;
+      margin-left: 18px;
+    }
+  }
+
+  @media (min-width: 1441px) {
+    .header .header__inline-menu{
+      margin: 0 auto!important;
+    }
+
+    .header .search-modal__content{
+      margin: 0 auto;
+      margin-left: 0;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo",
+    },
+    {
+      "type": "link_list",
+      "id": "main_menu",
+      "label": "Main Menu"
+    },
+  ],
+}
+{% endschema %}
